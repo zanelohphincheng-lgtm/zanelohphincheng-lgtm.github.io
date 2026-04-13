@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Cheng Portfolio</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+        <style>
+            :root {
+                --bg-color: #0f172a;
+                --card-bg: rgba(255, 255, 255, 0.05);
+                --accent-color: #38bdf8;
+                --text-main: #f1f5f9;
+                --text-dim: #94a3b8;
+                --border-gradient: linear-gradient(45deg, #38bdf8, #a855f7, #f59e0b, #38bdf8);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family:
+                    "Inter",
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+                background-color: var(--bg-color);
+                color: var(--text-main);
+                line-height: 1.6;
+                overflow-x: hidden;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            .container-maxwell {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 2rem;
+            }
+
+            /* Hero Section */
+            header {
+                min-height: 80vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            h1 {
+                font-size: clamp(2.5rem, 8vw, 4rem);
+                font-weight: 700;
+                margin-bottom: 1rem;
+            }
+            .hero-content {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+            .tagline {
+                font-size: 1.2rem;
+                color: var(--text-dim);
+                max-width: 600px;
+                flex: 1;
+            }
+
+            /* Spinning Profile Pic */
+            .pic {
+                position: relative;
+                width: 312px;
+                height: 312px;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+            }
+
+            .pic::before {
+                content: "";
+                position: absolute;
+                width: 150%;
+                height: 150%;
+                background: conic-gradient(#38bdf8, #a855f7, #f59e0b, #38bdf8);
+                animation-name: spin;
+                animation-duration: 4s;
+                animation-timing-function: ease;
+                animation-iteration-count: infinite;
+            }
+
+            @keyframes spin {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .pic img {
+                width: 300px;
+                height: 300px;
+                object-fit: cover;
+                border-radius: 50%;
+                z-index: 1;
+                background-color: var(--bg-color);
+            }
+
+            /* Fixed Timeline Styling */
+            .timeline {
+                position: relative;
+                max-width: 1200px;
+                margin: 4rem auto;
+            }
+
+            /* The Glowing Vertical Line */
+            .timeline::after {
+                content: "";
+                position: absolute;
+                width: 4px;
+                background: linear-gradient(to bottom, var(--accent-color), #a855f7, var(--accent-color));
+                box-shadow: 0 0 15px var(--accent-color);
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                margin-left: -2px;
+            }
+
+            .t-container {
+                padding: 10px 40px;
+                position: relative;
+                width: 50%;
+            }
+
+            /* Dots on the line */
+            .t-container::after {
+                content: "";
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                right: -10px;
+                background-color: var(--bg-color);
+                border: 3px solid var(--accent-color);
+                top: 20px;
+                border-radius: 50%;
+                z-index: 1;
+                box-shadow: 0 0 10px var(--accent-color);
+            }
+
+            .left {
+                left: 0;
+                text-align: right;
+            }
+            .right {
+                left: 50%;
+                text-align: left;
+            }
+            .right::after {
+                left: -10px;
+            }
+
+            /* Glassmorphism Timeline Cards */
+            .t-content {
+                padding: 20px;
+                background: var(--card-bg);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                position: relative;
+                border-radius: 15px;
+                transition: 0.3s;
+            }
+
+            .t-content:hover {
+                border-color: var(--accent-color);
+                transform: scale(1.02);
+            }
+
+            .t-content h2 {
+                border: none;
+                padding: 0;
+                margin-bottom: 10px;
+                color: var(--accent-color);
+                font-size: 1.5rem;
+            }
+
+            .t-content img {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                border-radius: 10px;
+                margin-bottom: 15px;
+                opacity: 0.8;
+            }
+
+            /* General Sections & Cards */
+            section {
+                padding: 5rem 0;
+            }
+            h2 {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+                border-left: 4px solid var(--accent-color);
+                padding-left: 1rem;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            .card {
+                background: var(--card-bg);
+                padding: 2rem;
+                border-radius: 15px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                transition: 0.3s;
+                color: white;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .card:hover {
+                transform: translateY(-5px);
+                border-color: var(--accent-color);
+                background: rgba(255, 255, 255, 0.08);
+            }
+            .btn-custom {
+                display: inline-block;
+                margin-top: auto;
+                padding: 0.8rem 1.5rem;
+                background: var(--accent-color);
+                color: var(--bg-color);
+                text-decoration: none;
+                font-weight: 700;
+                border-radius: 8px;
+                transition: 0.3s;
+                text-align: center;
+                border: none;
+            }
+
+            @media screen and (max-width: 600px) {
+                .timeline::after {
+                    left: 31px;
+                }
+                .t-container {
+                    width: 100%;
+                    padding-left: 70px;
+                    padding-right: 25px;
+                    text-align: left;
+                }
+                .left::after,
+                .right::after {
+                    left: 21px;
+                }
+                .right {
+                    left: 0%;
+                }
+                .pic {
+                    width: 260px;
+                    height: 260px;
+                }
+                .pic img {
+                    width: 250px;
+                    height: 250px;
+                }
+            }
+            .btn-custom:hover {
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+                color: #38bdf8;
+                background-color: black;
+            }
+            nav {
+                background-color: #000000;
+                font-family: Georgia, "Times New Roman", Times, serif;
+            }
+            .navbar-brand {
+                background: linear-gradient(to top, #9de2ff, rgb(166, 0, 255));
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                font-style: italic;
+            }
+            .nav-link {
+                color: white;
+            }
+            .nav-link:hover {
+                background: linear-gradient(to top, #9de2ff, rgb(166, 0, 255));
+                border-radius: 5px;
+                color: black;
+                box-shadow: 0 0 20px #9de2ff;
+            }
+            .c-contact a {
+                font-size: 50px;
+                text-decoration: none;
+                color: white;
+                font-family: "Times New Roman", Times, serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            header h1 {
+                font-family: "Times New Roman", Times, serif;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a href="#home" class="navbar-brand fs-1 fw-bold">Cheng</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="#about" class="nav-link">My World</a></li>
+                        <li class="nav-item"><a href="#time" class="nav-link">Journey</a></li>
+                        <li class="nav-item"><a href="#music" class="nav-link">Playlist</a></li>
+                        <li class="nav-item"><a href="#contact" class="nav-link">Conection</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="container-maxwell" id="home">
+            <header>
+                <h1>Hi, I'm Phin Cheng</h1>
+                <div class="hero-content">
+                    <div class="tagline">
+                        <p>Nickname <strong>Cheng</strong>. I love to deep dive into the mysteries and psychology theories behind stories.</p>
+                        <p>Favourite Number : 210 (aka 2nd of October)</p>
+                        <a href="https://www.instagram.com/pc_2008_10_02/" class="insta-link" style="text-decoration: none; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold">
+                            <span class="fs-5">Active Media <i class="bi bi-emoji-laughing"></i>:</span><br />
+                            <i class="bi bi-instagram"></i> pc_2008_10_02
+                        </a>
+                        <br />
+                        <a href="#about" class="btn-custom mt-4">Explore My World</a>
+                    </div>
+                    <div class="pic">
+                        <img src="Cheng pic.jpg.jpeg" alt="Cheng" />
+                    </div>
+                </div>
+            </header>
+
+            <br />
+            <br id="about" />
+
+            <section>
+                <h2>My World</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>🤷‍♂️ Education</h3>
+                        <p>A new learner of programming at Forward College, diving deep into CSS and Bootstrap <i class="bi bi-heart-fill text-danger"></i></p>
+                        <a href="#time" class="btn-custom mt-3">Check Timeline</a>
+                    </div>
+                    <div class="card">
+                        <h3>🧐 Story Explorer</h3>
+                        <p>Exploring <strong>Outlast Trials</strong> a psychological horror game where "Therapy" is a cruel experiment.</p>
+                        <a href="https://redbarrelsgames.com/games/the-outlast-trials/" target="_blank" class="btn-custom mt-3">Enjoy Your Therapy</a>
+                    </div>
+                    <div class="card">
+                        <h3><i class="bi bi-music-note-list"></i> Music List</h3>
+                        <p>Listening to artist: <em>Ariana Grande</em> and <em>Sabrina Carpenter</em>.</p>
+                        <a href="#music" class="btn-custom mt-3">Check out some of my favourite</a>
+                    </div>
+                </div>
+            </section>
+            <br id="time" />
+            <section>
+                <h2>Journey <i class="bi bi-journal"></i></h2>
+                <div class="timeline">
+                    <div class="t-container left">
+                        <div class="t-content">
+                            <h2>2015-2020</h2>
+                            <img src="https://30.com.my/wp-content/uploads/2022/08/SJKC-Sum-Sun-George-Town-Pulau-Pinang-2.jpg" alt="SJKC Sum Sun" />
+                            <h3>SJKC Sum Sun</h3>
+                            <p>Completed primary education at SJKC Sum Sun.</p>
+                        </div>
+                    </div>
+                    <div class="t-container right">
+                        <div class="t-content">
+                            <h2>2021-2025</h2>
+                            <img src="https://www.kwongwah.com.my/wp-content/uploads/2021/07/ays0702b5.jpg" alt="SMJK Heng Ee" />
+                            <h3>SMJK Heng Ee</h3>
+                            <p>Graduated high school and finished SPM from SMJK Heng Ee.</p>
+                        </div>
+                    </div>
+                    <div class="t-container left">
+                        <div class="t-content">
+                            <h2>2026-Present</h2>
+                            <img src="https://www.fsi.com.my/wp-content/uploads/2025/09/Forward-3-690x518.jpg" alt="Forward College" />
+                            <h3>Forward College</h3>
+                            <p>Started the coding journey at Forward College.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <br id="music" />
+            <section>
+                <h2>Playlist <i class="bi bi-file-earmark-music"></i></h2>
+                <div class="timeline">
+                    <div class="t-container left">
+                        <div class="t-content">
+                            <h2>Sabrina Carpenter</h2>
+                            <img src="https://i.scdn.co/image/ab67616d0000b273700f7bf79c9f063ad0362bdf" alt="Nonsense" />
+                            <h3>Nonsense - 2022</h3>
+                        </div>
+                    </div>
+                    <div class="t-container right">
+                        <div class="t-content">
+                            <h2>Ariana Grande</h2>
+                            <img src="https://i1.sndcdn.com/artworks-BnBk451A68sy951Z-hAwJ4Q-t500x500.jpg" alt="We Can't Be Friends (Wait for Your Love)" />
+                            <h3>We Can't Be Friends (Wait for Your Love) - 2024</h3>
+                        </div>
+                    </div>
+                    <div class="t-container left">
+                        <div class="t-content">
+                            <h2>Ashley Alisha</h2>
+                            <img src="https://i.scdn.co/image/ab67616d0000b27321fcc8c7841162d895bb5b82" alt="Clues" />
+                            <h3>Clues Ashley Alisha - 2024</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="container my-5">
+                <h1 class="text-center mt-5 mb-5 glow-text font-orbitron">Contact Me</h1>
+                <div class="c-contact">
+                    <a href="https://www.instagram.com/pc_2008_10_02/"><i class="bi bi-instagram"></i> pc_2008_10_02</a>
+                    <br />
+                    <a href="https://forwardcollege.slack.com/team/U0AHWM80GV7"><i class="bi bi-slack"></i> Phin Cheng</a>
+                </div>
+                <div class="container-contact">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" class="form-control" id="name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" class="form-control" id="email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-group">Message:</label>
+                        <textarea class="form-control" id="message" rows="4"></textarea>
+                    </div>
+                    <button class="btn btn-primary text-center mt-5 mb-5">Send Message</button>
+                </div>
+            </section>
+
+            <footer style="text-align: center">
+                <p>&copy; 2026 Cheng Portfolio. All rights reserved.</p>
+            </footer>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
